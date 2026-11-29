@@ -53,13 +53,6 @@
 ````markdown
 ```mermaid
 sequenceDiagram
-  participant Form as モニタリング設定フォーム
-  participant API as モニタリング設定API
-  participant Save as 設定の保存処理
-  participant DB as DB
-  Form->>API: 設定を送信する
-  API->>Save: 保存を依頼する
-  Save->>DB: 設定を書き込む
 ```
 
 - [補足]
