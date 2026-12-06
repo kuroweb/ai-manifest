@@ -20,7 +20,6 @@ ai-manifest/
     ├── .cursor/         # rulesync 生成物 + 手動管理ファイル
     ├── .claude/         # rulesync 生成物 + 手動管理ファイル
     ├── .codex/          # rulesync 生成物 + 手動管理ファイル
-    ├── .env             # MCPなどのシークレットを記述する
     ├── rulesync.jsonc
     ├── CLAUDE.md        # rulesync generate の成果物
     └── AGENTS.md        # rulesync generate の成果物
@@ -48,14 +47,7 @@ ai-manifest/
    rulesync generate
    ```
 
-4. **ローカル用ファイル**
-
-   ```bash
-   cp -n config/.env.example config/.env
-   cp -n config/.cursor/mcp.json.example config/.cursor/mcp.json
-   ```
-
-5. **スキルインストール**
+4. **スキルインストール**
 
    利用するエージェントごとにリモートから `--scope user` で実行する。
 
@@ -65,7 +57,7 @@ ai-manifest/
    gh skill install kuroweb/ai-manifest --all --scope user --agent codex --force
    ```
 
-6. **ホーム配下に各種エージェント設定を反映**
+5. **ホーム配下に各種エージェント設定を反映**
 
    詳細は [docs/agent-config-guideline.md](docs/agent-config-guideline.md#生成とホーム反映) を参照。
 
@@ -73,15 +65,14 @@ ai-manifest/
    bash scripts/install.sh
    ```
 
-7. **手動コピペが必要な設定を反映**
+6. **手動コピペが必要な設定を反映**
 
    詳細は [docs/agent-config-guideline.md](docs/agent-config-guideline.md#手動コピペでの反映) を参照。
 
-8. **確認**
+7. **確認**
 
    ```bash
    ls -la ~/.cursor ~/.claude ~/.codex
-   ls -la ~/.config/ai-manifest/.env
    gh skill list --scope user
    ```
 

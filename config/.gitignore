@@ -10,6 +10,6 @@
 AGENTS.md
 CLAUDE.md
 
-# .cursor
+# MCP 撤去前に各自で作っていたローカル設定。シークレットを含みうるので誤コミットを防ぐ
 .cursor/mcp.json
 

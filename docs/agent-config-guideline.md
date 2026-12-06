@@ -15,20 +15,17 @@ config/
 │   ├── agents/                        # generate → ~/.cursor/agents/
 │   ├── rules/                         # generate → ~/.cursor/rules/
 │   ├── hooks/                         # → ~/.cursor/hooks/
-│   ├── mcp.json                       # → ~/.cursor/mcp.json
 │   ├── hooks.json                     # → ~/.cursor/hooks.json
 │   └── cli-config.json                # 手動 → ~/.cursor/cli-config.json
 ├── .claude/
 │   ├── agents/                        # generate → ~/.claude/agents/
 │   ├── rules/                         # generate → ~/.claude/rules/
 │   ├── scripts/                       # → ~/.claude/scripts/
-│   ├── settings.json                  # → ~/.claude/settings.json
-│   └── .claude.mcp.json               # 手動 → ~/.claude.json
+│   └── settings.json                  # → ~/.claude/settings.json
 ├── .codex/
 │   ├── agents/                        # generate → ~/.codex/agents/
 │   ├── hooks.json                     # → ~/.codex/hooks.json
 │   └── config.toml                    # 手動 → ~/.codex/config.toml
-├── .env                               # → ~/.config/ai-manifest/.env
 ├── CLAUDE.md                          # generate → ~/.claude/CLAUDE.md
 ├── AGENTS.md                          # generate → ~/.codex/AGENTS.md
 └── rulesync.jsonc
@@ -68,8 +65,8 @@ config/
 ### 対象ファイルの編集
 
 - `config/` 内を直接編集する。
-  - 直接編集 + symlink: `settings.json`、`scripts/`、`hooks/`、`mcp.json`、`hooks.json`、`.env` など
-  - 手動コピペ: `cli-config.json`、`.claude.mcp.json`、`config.toml`
+  - 直接編集 + symlink: `settings.json`、`scripts/`、`hooks/`、`hooks.json` など
+  - 手動コピペ: `cli-config.json`、`config.toml`
 
 ### symlink での反映
 
@@ -83,7 +80,7 @@ config/
 
   ```bash
   ls -la ~/.cursor/agents ~/.cursor/rules ~/.claude/agents ~/.claude/rules ~/.codex/agents
-  ls -la ~/.cursor/mcp.json ~/.cursor/hooks.json ~/.codex/hooks.json ~/.claude/settings.json ~/.config/ai-manifest/.env
+  ls -la ~/.cursor/hooks.json ~/.codex/hooks.json ~/.claude/settings.json
   ```
 
 ### 手動コピペでの反映
@@ -91,13 +88,11 @@ config/
 ツール側が書き換えるファイルは symlink せず、必要なときだけコピーする。
 
 - `config/.cursor/cli-config.json` → `~/.cursor/cli-config.json`
-- `config/.claude/.claude.mcp.json` → `~/.claude.json`
 - `config/.codex/config.toml` → `~/.codex/config.toml`
-- `mcpServers.*.command` には絶対パスを使う（`~` や `$HOME` 不可）
 
 ## install.sh のバックアップ仕様
 
 - すでに正しいリンクならスキップする。
-- 既存のファイル・ディレクトリ・リンク先の違うリンクは、`scripts/backup/<timestamp>/` へ移してから張り替える。`~/.config/ai-manifest/.env` も同じ扱い。
-- リンク元が `config/` に無いとき（`config/.env` や `config/.cursor/mcp.json` を作る前など）は、警告を出してそのパスを飛ばす。
+- 既存のファイル・ディレクトリ・リンク先の違うリンクは、`scripts/backup/<timestamp>/` へ移してから張り替える。
+- リンク元が `config/` に無いとき（`rulesync generate` で `config/CLAUDE.md` を作る前など）は、警告を出してそのパスを飛ばす。
 - `bash scripts/install.sh --dry-run` は、ホーム配下を変えずに行う操作だけを表示する。
