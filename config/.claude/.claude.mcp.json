@@ -2,7 +2,7 @@
   "mcpServers": {
     "esa": {
       "type": "stdio",
-      "command": "/paht/to/.claude/scripts/start-esa-mcp.sh"
+      "command": "/path/to/.claude/scripts/start-esa-mcp.sh"
     }
   }
 }
