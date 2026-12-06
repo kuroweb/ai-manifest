@@ -99,4 +99,6 @@ config/
 ## install.sh のバックアップ仕様
 
 - すでに正しいリンクならスキップする。
-- 既存がありリンク先が違うときは、自動的に `scripts/backup/<timestamp>/` へ退避してから張り替える。
+- 既存のファイル・ディレクトリ・リンク先の違うリンクは、`scripts/backup/<timestamp>/` へ移してから張り替える。`~/.config/ai-manifest/.env` も同じ扱い。
+- リンク元が `config/` に無いとき（`config/.env` や `config/.cursor/mcp.json` を作る前など）は、警告を出してそのパスを飛ばす。
+- `bash scripts/install.sh --dry-run` は、ホーム配下を変えずに行う操作だけを表示する。
