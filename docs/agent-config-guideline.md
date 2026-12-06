@@ -14,7 +14,6 @@ config/
 ├── .cursor/
 │   ├── agents/                        # generate → ~/.cursor/agents/
 │   ├── rules/                         # generate → ~/.cursor/rules/
-│   ├── scripts/                       # → ~/.cursor/scripts/
 │   ├── hooks/                         # → ~/.cursor/hooks/
 │   ├── mcp.json                       # → ~/.cursor/mcp.json
 │   ├── hooks.json                     # → ~/.cursor/hooks.json
