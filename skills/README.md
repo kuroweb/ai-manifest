@@ -55,14 +55,14 @@
 | [feature-research](feature-research/SKILL.md) | 既存の画面や機能1つについて、現行の構成と処理の流れを調べ、日本語 Markdown の現状調査にする |
 | [report-patterns](report-patterns/SKILL.md) | レポートの記述パターン。他のスキルが読む |
 
-## 設計と文章
+## 設計
 
 | スキル | すること |
 | --- | --- |
 | [grill-me](grill-me/SKILL.md) | プランが固まるまで質問する |
-| [grilling](grilling/SKILL.md) | プランや判断を、共通理解に至るまで質問で詰める。`grill-me`が呼ぶ |
-| [grill-with-docs](grill-with-docs/SKILL.md) | プランを既存の用語と文書に突き合わせ、決まったら CONTEXT.md と ADR を更新する |
-| [domain-modeling](domain-modeling/SKILL.md) | プロジェクトの用語集と ADR を作り、ドメインモデルを磨く |
+| [grilling](grilling/SKILL.md) | プランや判断を、共通理解に至るまで質問で詰める。`grill-me`と`grill-with-docs`が呼ぶ |
+| [grill-with-docs](grill-with-docs/SKILL.md) | プランを既存の用語と文書に突き合わせ、決まったら GLOSSARY.md と ADR を更新する |
+| [domain-modeling](domain-modeling/SKILL.md) | プロジェクトの用語集と ADR を作り、ドメインモデルを磨く。`grill-with-docs`が呼ぶ |
 
 ## 文章
 
