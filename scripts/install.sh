@@ -7,12 +7,13 @@ usage() {
 }
 
 DRY_RUN=false
-case "${1-}" in
-  "") ;;
-  --dry-run) DRY_RUN=true ;;
-  -h | --help) usage; exit 0 ;;
-  *) usage >&2; exit 1 ;;
-esac
+for arg in "$@"; do
+  case "$arg" in
+    --dry-run) DRY_RUN=true ;;
+    -h | --help) usage; exit 0 ;;
+    *) usage >&2; exit 1 ;;
+  esac
+done
 
 CONFIG_ROOT="$(cd "$(dirname "$0")/../config" && pwd)"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
