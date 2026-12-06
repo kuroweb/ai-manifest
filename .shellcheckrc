@@ -1,0 +1,2 @@
+# config/ のスクリプトは実行時にホーム配下の .env を source するため、静的には追えない。
+disable=SC1090

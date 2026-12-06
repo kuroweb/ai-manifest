@@ -40,6 +40,11 @@
 ## スキル編集
 
 - 新規作成・既存スキルの改善は `skills/<name>/` を編集する。
+- 追加・改名したスキルは `skills/README.md` の一覧にも載せる。frontmatter、一覧、相対リンクは PR の CI（`.github/workflows/check.yml`）が検査する。手元では次で確かめる（PyYAML が要る）。
+
+  ```bash
+  python3 scripts/check-markdown.py
+  ```
 - 反映前にインストール先を削除する（`gh skill install` は削除済みファイルを残すことがあるため）。
 
   ```bash
