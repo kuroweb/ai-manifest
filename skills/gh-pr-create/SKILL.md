@@ -150,11 +150,11 @@ gh pr view <number> --repo <owner/repo> --json number,url,title,body,state,headR
 - baseRefNameがbaseと一致する
 - closeするIssueが、本文末尾の`Closes`行に書かれている
 
-一致しない場合は成功として扱わず、差異をユーザーへ返す。すべて一致したらPR URLを返す。
+一致しない場合は成功として扱わず、差異をユーザーへ返す。すべて一致したらStep 8へ進む。
 
 ### Step 8: Claudeのレビューを呼ぶ
 
-対象リポジトリのデフォルトブランチに`claude-code-review.yml`があるか確認する。無ければ、このStepは行わない。
+対象リポジトリのデフォルトブランチに`claude-code-review.yml`があるか確認する。無ければ、コメントせずにPR URLを返す。
 
 ```bash
 gh api repos/<owner/repo>/contents/.github/workflows/claude-code-review.yml --jq .path
@@ -164,13 +164,15 @@ PRがドラフトでなく、修正が固まり、CIが通ってから、PRに`@
 
 ```bash
 gh pr view <number> --repo <owner/repo> --json isDraft --jq .isDraft
-gh pr checks <number> --repo <owner/repo>
+gh pr checks <number> --repo <owner/repo> --watch
 gh pr comment <number> --repo <owner/repo> --body "@claude review"
 ```
 
+`no checks reported`で終わったら、PRで動くCIが`.github/workflows/`にあるか確かめる。あればチェックが出るまで待ち、無ければCIを待たずにコメントする。CIが落ちたら、コメントせずに直す。
+
 指摘に対応して大きく変えたら、CIが通ってからもう一度コメントする。
 
-本人の軽微なPRでは省略できる。呼んだか、省略したかをユーザーへ返す。
+本人の軽微なPRでは省略できる。PR URLと、レビューを呼んだか、省略したかをユーザーへ返す。
 
 ## 禁止事項
 
@@ -207,5 +209,5 @@ gh pr comment <number> --repo <owner/repo> --body "@claude review"
 | `gh pr view <number> --repo <owner/repo> --json number,url,title,body,state,headRefName,baseRefName` | 作成結果を検証する |
 | `gh api repos/<owner/repo>/contents/.github/workflows/claude-code-review.yml --jq .path` | Claudeのレビューのワークフローがあるか確認する |
 | `gh pr view <number> --repo <owner/repo> --json isDraft --jq .isDraft` | PRがドラフトか確認する |
-| `gh pr checks <number> --repo <owner/repo>` | CIの結果を確認する |
+| `gh pr checks <number> --repo <owner/repo> --watch` | CIが終わるまで待ち、結果を確認する |
 | `gh pr comment <number> --repo <owner/repo> --body "@claude review"` | Claudeのレビューを呼ぶ |
