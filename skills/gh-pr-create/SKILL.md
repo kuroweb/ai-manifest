@@ -168,7 +168,7 @@ gh pr checks <number> --repo <owner/repo> --watch
 gh pr comment <number> --repo <owner/repo> --body "@claude review"
 ```
 
-`no checks reported`で終わったら、PRで動くCIが`.github/workflows/`にあるか確かめる。あればチェックが出るまで待ち、無ければCIを待たずにコメントする。CIが落ちたら、コメントせずに直す。
+`no checks reported`で終わったら、1分待ってやり直す。それでもチェックが出なければ、このPRで動くCIは無いものとしてコメントする。CIが落ちたら、コメントせずに直す。
 
 指摘に対応して大きく変えたら、CIが通ってからもう一度コメントする。
 
