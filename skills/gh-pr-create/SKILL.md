@@ -13,6 +13,7 @@ description: >
 ## できること
 
 - push済みブランチからGitHub Pull Requestを作成する
+- PRがレビューできる状態になったら、Claudeのレビューを呼ぶ
 
 ## いつ使うか
 
@@ -149,7 +150,29 @@ gh pr view <number> --repo <owner/repo> --json number,url,title,body,state,headR
 - baseRefNameがbaseと一致する
 - closeするIssueが、本文末尾の`Closes`行に書かれている
 
-一致しない場合は成功として扱わず、差異をユーザーへ返す。すべて一致したらPR URLを返す。
+一致しない場合は成功として扱わず、差異をユーザーへ返す。すべて一致したらStep 8へ進む。
+
+### Step 8: Claudeのレビューを呼ぶ
+
+対象リポジトリのデフォルトブランチに`claude-code-review.yml`があるか確認する。無ければ、コメントせずにPR URLを返す。
+
+```bash
+gh api repos/<owner/repo>/contents/.github/workflows/claude-code-review.yml --jq .path
+```
+
+PRがドラフトでなく、修正が固まり、CIが通ってから、PRに`@claude review`とコメントする。マージ可能と報告する前に済ませる。
+
+```bash
+gh pr view <number> --repo <owner/repo> --json isDraft --jq .isDraft
+gh pr checks <number> --repo <owner/repo> --watch
+gh pr comment <number> --repo <owner/repo> --body "@claude review"
+```
+
+`no checks reported`で終わったら、1分待ってやり直す。それでもチェックが出なければ、このPRで動くCIは無いものとしてコメントする。CIが落ちたら、コメントせずに直す。
+
+指摘に対応して大きく変えたら、CIが通ってからもう一度コメントする。
+
+本人の軽微なPRでは省略できる。PR URLと、レビューを呼んだか、省略したかをユーザーへ返す。
 
 ## 禁止事項
 
@@ -158,6 +181,7 @@ gh pr view <number> --repo <owner/repo> --json number,url,title,body,state,headR
 - baseとの差分コミットがない状態でPRを作成しないこと
 - 同じheadのopen、merged、closed PRがある場合は新しいPRを作成しないこと
 - 本文を`--body`へ埋め込まないこと
+- ドラフトのPRに`@claude review`とコメントしないこと
 
 ## スキル連携
 
@@ -183,3 +207,7 @@ gh pr view <number> --repo <owner/repo> --json number,url,title,body,state,headR
 | `gh pr list --repo <owner/repo> --head <head> --state all --json number,state,url,headRefName,baseRefName` | 同じheadの既存PRを確認する |
 | `gh pr create --repo <owner/repo> --base <base> --head <head> --title "<title>" --body-file <body-file>` | 書いた内容でPRを作成する |
 | `gh pr view <number> --repo <owner/repo> --json number,url,title,body,state,headRefName,baseRefName` | 作成結果を検証する |
+| `gh api repos/<owner/repo>/contents/.github/workflows/claude-code-review.yml --jq .path` | Claudeのレビューのワークフローがあるか確認する |
+| `gh pr view <number> --repo <owner/repo> --json isDraft --jq .isDraft` | PRがドラフトか確認する |
+| `gh pr checks <number> --repo <owner/repo> --watch` | CIが終わるまで待ち、結果を確認する |
+| `gh pr comment <number> --repo <owner/repo> --body "@claude review"` | Claudeのレビューを呼ぶ |
