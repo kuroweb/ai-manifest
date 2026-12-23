@@ -94,6 +94,7 @@ sequenceDiagram
 
 <details>
 <summary>❌ [確認すること]</summary>
+<br>
 
 > - 前提条件:
 >   - [前提条件]
@@ -107,6 +108,7 @@ sequenceDiagram
 
 <details>
 <summary>✅ [確認すること]</summary>
+<br>
 
 > - 前提条件:
 >   - [前提条件]
@@ -148,6 +150,7 @@ sequenceDiagram
 ```markdown
 <details>
 <summary>[判断してほしいこと]</summary>
+<br>
 
 > - 背景:
 >   - [今どうしていて、なぜそうしたか]
