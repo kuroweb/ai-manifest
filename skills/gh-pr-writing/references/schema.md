@@ -148,8 +148,10 @@ sequenceDiagram
 <details>
 <summary>[重要度]: [判断してほしいこと]</summary>
 
-- 背景: [今どうしていて、なぜそうしたか]
-- 対象: [path/to/file.ext:開始行-終了行](リンク先)
+- 背景:
+  - [今どうしていて、なぜそうしたか]
+- 対象:
+  - [path/to/file.ext:開始行-終了行](リンク先)
 
 </details>
 ```
