@@ -92,7 +92,6 @@ sequenceDiagram
 ```markdown
 <details>
 <summary>❌ [[観点]] [確認すること]</summary>
-<br>
 
 **前提条件**
 
@@ -111,7 +110,6 @@ sequenceDiagram
 
 <details>
 <summary>✅ [[観点]] [確認すること]</summary>
-<br>
 
 **前提条件**
 
@@ -157,7 +155,6 @@ sequenceDiagram
 ```markdown
 <details>
 <summary>[頼みごと]</summary>
-<br>
 
 [材料]
 
