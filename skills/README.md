@@ -72,12 +72,6 @@
 | [humanizer-jp](humanizer-jp/SKILL.md) | AIで書いた文章を、内容は変えずに人が書いた文章へ戻す |
 | [distill-it](distill-it/SKILL.md) | 文章を短くし、足りない説明を足して密度を上げる |
 
-## セッション
-
-| スキル | すること |
-| --- | --- |
-| [plan-export](plan-export/SKILL.md) | 固めたプランを `~/.docs/plans` に保存する |
-
 ## スキル自体
 
 | スキル | すること |
