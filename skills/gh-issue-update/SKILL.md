@@ -1,7 +1,7 @@
 ---
 name: gh-issue-update
 description: >
-  指定したGitHub Issueを構造化して更新する。
+  指定したGitHub Issueを更新する。
   対象、既存Issue、担当状況、関連PR、Issue typeを確認し、本文は`gh-issue-writing`で書く。
   例: gh-issue-update --issue 42、gh-issue-update --repo owner/repo --issue 42。
   「Issueを更新」「Issueに追記」「Issueの内容を修正」などの操作を行う際に使用する。
