@@ -1,7 +1,7 @@
 ---
 name: gh-issue-create
 description: >
-  GitHub Issueを構造化して起票する。
+  GitHub Issueを起票する。
   対象、重複、Issue typeを確認し、本文は`gh-issue-writing`で書く。
   例: gh-issue-create、gh-issue-create --repo owner/repo。
   「Issueを作成」「Issueを起票」「チケットを切る」などの操作を行う際に使用する。
